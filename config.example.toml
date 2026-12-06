@@ -1,0 +1,19 @@
+# Example config. Copy to config.toml and adjust.
+# Credentials come from environment variables, never this file:
+#   KALSHI_API_KEY_ID, KALSHI_PRIVATE_KEY_PATH, NOAA_CDO_TOKEN, NWS_USER_AGENT
+
+[kalshi]
+environment = "demo"        # "demo" or "prod"
+allow_live_orders = false   # keep false: research and paper trading only
+
+[universe]
+series_ticker = "KXHIGHNY"  # NYC daily high temperature
+
+[risk]
+max_order_contracts = "10.00"
+max_position_per_market = "20.00"
+max_daily_loss_cents = 2000
+
+[storage]
+database_path = "data/kalshi_bot.db"
+raw_event_log_dir = "data/raw_events"
