@@ -9,3 +9,5 @@ config.toml
 /data/
 *.db
 *.jsonl
+*.egg-info/
+.pytest_cache/

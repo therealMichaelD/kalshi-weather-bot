@@ -28,7 +28,7 @@ NOAA climate records ─────┘        │                              
 
 ## Run it
 
-Requires Python 3.11 or newer.
+Requires Python 3.13 or newer.
 
 ```bash
 pip install -r requirements.txt
@@ -41,6 +41,15 @@ python -m kalshi_bot.cli weather paper-trade-weather --help
 
 Public market data works without credentials. For authenticated endpoints, set `KALSHI_API_KEY_ID` and `KALSHI_PRIVATE_KEY_PATH` in your environment. NOAA climate data needs a free `NOAA_CDO_TOKEN`. No keys are stored in this repo.
 
+## Tests
+
+The suite has 89 tests covering request signing, order books, risk limits, backtests, the weather dataset and fair-value model, paper trading and the readiness gates. None of them call the live exchange.
+
+```bash
+pip install -e ".[dev]"
+pytest
+```
+
 ## Layout
 
 | Path | What it holds |
@@ -51,5 +60,6 @@ Public market data works without credentials. For authenticated endpoints, set `
 | `kalshi_bot/risk/`, `kalshi_bot/execution/` | Risk limits and the order engine |
 | `kalshi_bot/storage/` | SQLite persistence |
 | `kalshi_bot/monitoring/` | Logging and metrics |
+| `tests/` | 89 pytest tests with a recorded exchange-session fixture |
 
 This is a personal research project, not investment advice.
